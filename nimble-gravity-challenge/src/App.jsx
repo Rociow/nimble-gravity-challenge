@@ -1,4 +1,6 @@
 import { useState, useEffect } from 'react'
+import JobCard from './JobCard'
+import './App.css'
 
 const BASE_URL = 'https://botfilter-h5ddh6dye8exb7ha.centralus-01.azurewebsites.net'
 const MY_EMAIL = 'roociow@gmail.com'
@@ -6,7 +8,6 @@ const MY_EMAIL = 'roociow@gmail.com'
 function App() {
   const [jobs, setJobs] = useState([])
   const [candidate, setCandidate] = useState(null)
-  const [repoUrls, setRepoUrls] = useState({})
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
 
@@ -33,16 +34,7 @@ function App() {
     <div>
       <h1>Posiciones abiertas</h1>
       {jobs.map(job => (
-        <div key={job.id}>
-          <h2>{job.title}</h2>
-          <input
-            type="text"
-            placeholder="URL de tu repositorio de GitHub"
-            value={repoUrls[job.id] || ''}
-            onChange={e => setRepoUrls({ ...repoUrls, [job.id]: e.target.value })}
-          />
-          <button>Submit</button>
-        </div>
+        <JobCard key={job.id} job={job} candidate={candidate} />
       ))}
     </div>
   )
